@@ -1,0 +1,28 @@
+{
+  "name": "cloudflare-secure-wall-secure-wall",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Cloudflare · Secure Wall — panel local de seguridad avanzado para un dominio de Cloudflare.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "check": "node --check src/server.js && node --check src/config.js && node --check src/routes/api.js && node --check src/services/audit.js && node --check src/services/cloudflare.js && node --check src/services/eventArchive.js && node --check src/services/geodata.js && node --check src/services/http.js && node --check src/services/ipIntel.js && node --check src/services/liveBus.js && node --check src/services/posture.js && node --check src/services/riskEngine.js && node --check src/services/threatFeeds.js && node --check public/app.js && node --check public/js/charts.js && node --check public/js/globe.js && node --check scripts/launch.js",
+    "start:port": "node scripts/launch.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-basic-auth": "^1.2.1",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0"
+  },
+  "os": [
+    "win32",
+    "linux",
+    "darwin"
+  ]
+}

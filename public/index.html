@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8f8">
+  <title>Cloudflare · Secure Wall</title>
+  <link rel="stylesheet" href="/styles.css?v=3.14">
+  <script src="/js/charts.js?v=3.14" defer></script>
+  <script src="/js/globe.js?v=3.14" defer></script>
+  <script src="/app.js?v=3.14" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Cloudflare Secure Wall">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Cloudflare<span>SECURE WALL</span></span>
+      </a>
+      <div class="side-caption">OPERACIONES</div>
+      <nav class="nav" aria-label="Navegación principal">
+        <button class="nav-item active" data-view="overview"><i>◉</i>Resumen</button>
+        <button class="nav-item" data-view="analytics"><i>▤</i>Análisis de tráfico</button>
+        <button class="nav-item" data-view="hunting"><i>⌖</i>Búsqueda de amenazas</button>
+        <button class="nav-item" data-view="events"><i>≋</i>Eventos de seguridad</button>
+        <div class="side-caption">DEFENSA</div>
+        <button class="nav-item" data-view="posture"><i>⛨</i>Postura de seguridad</button>
+        <button class="nav-item" data-view="engine"><i>⚙</i>Motor de reglas</button>
+        <button class="nav-item" data-view="waf"><i>▦</i>Reglas WAF</button>
+        <button class="nav-item" data-view="ratelimit"><i>⏱</i>Límite de solicitudes</button>
+        <div class="side-caption">INTELIGENCIA</div>
+        <button class="nav-item" data-view="intel"><i>◈</i>Inteligencia de amenazas</button>
+        <button class="nav-item" data-view="audit"><i>☰</i>Registro de auditoría</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left"><span class="topbar-kicker">Cloudflare / SECURE WALL</span><span class="topbar-divider">/</span><strong id="breadcrumb">Resumen</strong></div>
+        <div class="top-actions">
+          <button class="cmd-hint" id="cmd-open" type="button" title="Paleta de comandos">Buscar / comandos <kbd>Ctrl K</kbd></button>
+        </div>
+      </header>
+
+      <div class="content">
+        <div id="global-alert" class="alert hidden" role="alert"></div>
+
+        <!-- OVERVIEW -->
+        <section class="view active" id="view-overview">
+          <div class="page-heading">
+            <div><div class="eyebrow">INTELIGENCIA DE RED</div><h1>Resumen de seguridad</h1><p>Perímetro de la zona en tiempo real con datos de analítica, eventos de seguridad y Radar de Cloudflare.</p></div>
+            <span class="live-chip" id="live-chip"><span class="pulse-dot"></span> EN VIVO</span>
+          </div>
+
+          <div class="kpi-grid" id="kpi-grid">
+            <article class="kpi"><span class="stat-label">SOLICITUDES 30 D</span><strong id="kpi-requests">—</strong><small id="kpi-requests-sub">Solicitudes HTTP de la zona</small><div class="kpi-spark" id="kpi-spark-req"></div></article>
+            <article class="kpi"><span class="stat-label">MITIGADAS 30 D</span><strong id="kpi-mitigated">—</strong><small id="kpi-mitigated-sub">—</small><div class="kpi-spark" id="kpi-spark-mit"></div></article>
+            <article class="kpi"><span class="stat-label">AMENAZAS 30 D</span><strong id="kpi-threats">—</strong><small id="kpi-threats-sub">Resumen diario de Cloudflare</small></article>
+            <article class="kpi"><span class="stat-label">VISITANTES ÚNICOS 30 D</span><strong id="kpi-uniques">—</strong><small id="kpi-uniques-sub">—</small></article>
+            <article class="kpi clickable" data-view="posture"><span class="stat-label">POSTURA DE SEGURIDAD</span><strong id="kpi-posture">—</strong><small id="kpi-posture-sub">Configuración de la zona</small></article>
+            <article class="kpi clickable" data-view="events"><span class="stat-label">IPS BLOQUEADAS</span><strong id="stat-blocked-ips">—</strong><small>Gestionadas por Secure Wall</small></article>
+          </div>
+
+          <details class="advanced-filter-panel overview-filters">
+            <summary><span>Filtros · Inteligencia de red</span><small>Filtra los nodos y arcos del globo</small></summary>
+            <div class="filter-grid">
+              <label>Ventana<select id="overview-filter-window"><option value="24">24 horas</option><option value="72">3 días</option><option value="168">7 días</option><option value="720" selected>30 días</option></select></label>
+              <label>Acción<select id="overview-filter-action"><option value="">Todas las acciones</option><option value="block">Bloquear</option><option value="challenge">Desafío</option><option value="managed_challenge">Desafío administrado</option><option value="js_challenge">Desafío JS</option><option value="log">Registrar</option></select></label>
+              <label>País<input id="overview-filter-country" maxlength="2" placeholder="US, PL…"></label>
+              <label>ASN<input id="overview-filter-asn" placeholder="AS218785"></label>
+              <label>IP / ruta / centro de datos<input id="overview-filter-query" placeholder="Buscar indicador…"></label>
+              <div class="filter-actions"><button class="secondary-btn" id="overview-filter-apply" type="button">Aplicar</button><button class="mini-btn" id="overview-filter-reset" type="button">Limpiar</button></div>
+            </div>
+          </details>
+
+          <section class="globe-panel">
+            <div class="globe-topline"><span>MAPA GLOBAL DE AMENAZAS · CLIENTE → EDGE DE CLOUDFLARE</span><span id="globe-stats">—</span></div>
+            <canvas id="globe-canvas" aria-label="Globo con IPs de eventos de seguridad y data centers de Cloudflare" tabindex="0"></canvas>
+            <div id="globe-tooltip" class="globe-tooltip" role="status" aria-live="polite"></div>
+            <div class="globe-overlay left-overlay">
+              <span class="micro-label">ZONA PROTEGIDA</span>
+              <strong id="globe-domain">—</strong>
+              <span class="overlay-meta"><i class="status-dot"></i><span id="globe-zone-status">Esperando conexión</span></span>
+            </div>
+            <div class="globe-legend">
+              <span><i class="lg-dot block"></i>Bloquear</span><span><i class="lg-dot challenge"></i>Desafío</span><span><i class="lg-dot log"></i>Registrar / otros</span>
+              <span><i class="lg-square"></i>Centro de datos de Cloudflare</span><span><i class="lg-ring"></i>Posición por país</span>
+            </div>
+            <div class="globe-bottomline"><span id="globe-rotation-state">ROTACIÓN / AUTOMÁTICA</span><span>ARRASTRA · CTRL + RUEDA = ZOOM · CLIC EN NODO = PERFIL</span></div>
+          </section>
+
+          <div class="two-col wide-left">
+            <article class="panel">
+              <div class="panel-head"><div><h2>Tráfico vs. mitigación · 30 días</h2><p id="overview-traffic-sub">Analítica GraphQL de Cloudflare</p></div><button class="mini-btn" data-view="analytics">Abrir analítica ↗</button></div>
+              <div id="overview-traffic-chart" class="chart-box"></div>
+            </article>
+            <article class="panel live-feed-panel">
+              <div class="panel-head"><div><h2>En vivo</h2><p>Eventos nuevos recibidos en tiempo real</p></div><span class="tag" id="live-count">0 NUEVOS</span></div>
+              <ul id="live-feed" class="live-feed"><li class="empty">Esperando eventos…</li></ul>
+            </article>
+          </div>
+
+          <div class="two-col">
+            <article class="panel">
+              <div class="panel-head"><div><h2>Inteligencia de la zona</h2><p>Zona activa en Cloudflare</p></div><span class="tag" id="zone-status-tag">—</span></div>
+              <dl class="details-grid"><div><dt>DOMINIO</dt><dd id="zone-name">—</dd></div><div><dt>ID DE ZONA</dt><dd class="mono" id="zone-id">—</dd></div><div><dt>PLAN</dt><dd id="zone-plan">—</dd></div><div><dt>ESTADO</dt><dd id="zone-status">—</dd></div><div><dt>REGLAS WAF</dt><dd id="stat-waf">—</dd></div><div><dt>LÍMITES DE SOLICITUDES</dt><dd id="stat-rate">—</dd></div></dl>
+              <div class="nameservers"><div class="micro-label">SERVIDORES DE NOMBRES</div><div id="nameservers">—</div></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><div><h2>Contexto global · Cloudflare Radar</h2><p>Ataques de capa 7 en Internet, últimos 7 días</p></div><a class="mini-btn" href="https://radar.cloudflare.com/security" target="_blank" rel="noopener noreferrer">Radar ↗</a></div>
+              <div id="overview-radar"><div class="loading">Consultando Radar…</div></div>
+            </article>
+          </div>
+          <footer class="footer"><span>Cloudflare · SECURE WALL · PANEL DE CONTROL LOCAL</span><span id="last-updated">Sincronización pendiente</span></footer>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section class="view" id="view-analytics">
+          <div class="page-heading"><div><div class="eyebrow">ANALÍTICA GRAPHQL DE CLOUDFLARE</div><h1>Análisis de tráfico</h1><p>Agregados de todas las solicitudes HTTP de la zona (no solo eventos de seguridad).</p></div>
+            <div class="heading-actions">
+              <div class="segmented" id="analytics-range"><button data-hours="6">6 h</button><button data-hours="24">24 h</button><button data-hours="72">3 d</button><button data-hours="168">7 d</button><button data-hours="720" class="active">30 d</button></div>
+              <div class="segmented" id="analytics-scope"><button data-scope="all" class="active">Todo</button><button data-scope="mitigated">Solo mitigado</button></div>
+            </div>
+          </div>
+          <div class="kpi-grid compact" id="analytics-kpis"></div>
+          <article class="panel"><div class="panel-head"><div><h2>Solicitudes por acción de seguridad</h2><p id="analytics-timeline-sub">—</p></div></div><div id="analytics-timeline" class="chart-box"></div></article>
+          <article class="panel"><div class="panel-head"><div><h2>Histórico diario · 30 días</h2><p>Solicitudes, amenazas y caché por día</p></div><div id="daily-tls" class="tls-mini"></div></div><div id="analytics-daily" class="chart-box"></div></article>
+          <div class="top-grid" id="analytics-tops"></div>
+          <p class="footnote" id="analytics-footnote"></p>
+        </section>
+
+        <!-- THREAT HUNTING -->
+        <section class="view" id="view-hunting">
+          <div class="page-heading"><div><div class="eyebrow">CLASIFICACIÓN</div><h1>Búsqueda de amenazas</h1><p>IPs con más solicitudes mitigadas, puntuadas con Spamhaus DROP, Tor Project y su comportamiento registrado.</p></div>
+            <div class="heading-actions"><select id="hunting-hours" class="select-control"><option value="24">24 horas</option><option value="168">7 días</option><option value="720" selected>30 días</option></select><button class="secondary-btn" id="refresh-hunting">Analizar</button></div></div>
+          <div class="panel table-panel"><div class="panel-head"><div><h2>IPs priorizadas por riesgo</h2><p id="hunting-sub">—</p></div><span class="tag">RIESGO EXPLICADO</span></div><div id="hunting-table" class="table-wrap"><div class="loading">Analizando…</div></div></div>
+          <p class="footnote">La puntuación es heurística y explicable: cada factor indica su fuente. No bloquea nada automáticamente.</p>
+        </section>
+
+        <!-- EVENTS -->
+        <section class="view" id="view-events">
+          <div class="page-heading"><div><div class="eyebrow">TELEMETRÍA DE AMENAZAS</div><h1>Eventos de seguridad</h1><p>Eventos del firewall con Ray ID, centro de datos, método y estado.</p></div>
+            <div class="heading-actions"><select id="event-hours" class="select-control"><option value="24">Últimas 24 horas</option><option value="72">Últimos 3 días</option><option value="168">Últimos 7 días</option><option value="720" selected>Últimos 30 días</option></select><button class="secondary-btn" id="refresh-events">Consultar</button><button class="mini-btn" id="export-csv">Descargar CSV</button><button class="mini-btn" id="export-json">Descargar JSON</button></div></div>
+          <details class="advanced-filter-panel section-filters"><summary><span>Filtros avanzados de eventos</span><small>Las fechas consultan Cloudflare; el resto filtra localmente</small></summary><div class="filter-grid event-filter-grid">
+            <label>Desde<input type="datetime-local" id="event-filter-from"></label><label>Hasta<input type="datetime-local" id="event-filter-to"></label>
+            <label>IP exacta<input id="event-filter-ip" placeholder="IPv4 o IPv6"></label><label>ASN<input id="event-filter-asn" placeholder="AS218785"></label><label>Acción<select id="event-filter-action"><option value="">Todas</option><option value="block">Bloquear</option><option value="challenge">Desafío</option><option value="managed_challenge">Desafío administrado</option><option value="js_challenge">Desafío JS</option><option value="log">Registrar</option></select></label>
+            <label>País<input id="event-filter-country" maxlength="2" placeholder="US, PL…"></label><label>Producto<input id="event-filter-source" placeholder="waf, antibots…"></label>
+            <label>Ruta contiene<input id="event-filter-path" placeholder="/login"></label><label>Centro de datos<input id="event-filter-colo" maxlength="3" placeholder="MAD, FRA… (centro de datos)"></label><label>Búsqueda general<input id="event-filter-search" placeholder="Ray ID, host, User-Agent…"></label>
+            <label class="filter-check"><input type="checkbox" id="event-filter-blocked"> Solo IPs bloqueadas por Secure Wall</label>
+            <div class="filter-actions"><button class="secondary-btn" id="event-filter-apply" type="button">Aplicar</button><button class="mini-btn" id="event-filter-reset" type="button">Restablecer</button></div>
+          </div></details>
+          <div class="panel table-panel"><div class="panel-head"><div><h2>Actividad de seguridad</h2><p id="events-summary">—</p></div><span class="tag">GRAPHQL · eventos de firewall</span></div><div id="events-table" class="table-wrap"><div class="loading">Consultando eventos…</div></div><div class="pager" id="events-pager"></div></div>
+          <details class="advanced-filter-panel section-filters"><summary><span>Filtros de IPs bloqueadas</span><small>IP, descripción o estado</small></summary><div class="filter-grid"><label>IP / regla<input id="ipblock-filter-text" placeholder="Dirección IP o descripción"></label><label>Estado<select id="ipblock-filter-status"><option value="">Todos</option><option value="enabled">Bloqueadas</option><option value="disabled">Desactivadas</option></select></label><label>ID de regla<input id="ipblock-filter-id" placeholder="ID de regla"></label><div class="filter-actions"><button class="mini-btn" id="ipblock-filter-reset" type="button">Limpiar</button></div></div></details>
+          <div class="panel table-panel ip-block-panel"><div class="panel-head"><div><h2>IPs bloqueadas</h2><p>Bloqueos creados y administrados desde Secure Wall.</p></div><button class="secondary-btn" id="refresh-ip-blocks">Actualizar</button></div><div id="ip-blocks-table" class="table-wrap"><div class="loading">Cargando IPs bloqueadas…</div></div></div>
+          <p class="footnote">Desbloquear elimina exclusivamente la regla creada por Secure Wall (prefijo CFSP:IP:). No modifica reglas creadas manualmente.</p>
+        </section>
+
+        <!-- POSTURE -->
+        <section class="view" id="view-posture">
+          <div class="page-heading"><div><div class="eyebrow">ENDURECIMIENTO DE LA ZONA</div><h1>Postura de seguridad</h1><p>Auditoría de la configuración real de la zona con correcciones de un clic (requiere el permiso «Zone Settings: Edit» del token).</p></div><button class="secondary-btn" id="refresh-posture">Volver a evaluar</button></div>
+          <div class="posture-top">
+            <article class="panel posture-score"><div id="posture-gauge"></div><p id="posture-summary">—</p></article>
+            <article class="panel">
+              <div class="panel-head"><div><h2>Modo de defensa</h2><p>Nivel de seguridad de la zona</p></div><span class="tag" id="posture-level-tag">—</span></div>
+              <div class="level-switch" id="security-level-switch"></div>
+              <button class="danger-btn full-btn" id="under-attack-btn" type="button">Activar modo "Bajo ataque"</button>
+              <p class="help-text">El modo "Bajo ataque" muestra un desafío JS a todos los visitantes. Úsalo solo durante un ataque activo.</p>
+            </article>
+            <article class="panel"><div class="panel-head"><div><h2>DNSSEC y bots</h2><p>Estado leído de Cloudflare</p></div></div><div id="posture-extra"></div></article>
+          </div>
+          <div class="panel table-panel"><div class="panel-head"><div><h2>Controles evaluados</h2><p id="posture-checks-sub">—</p></div></div><div id="posture-checks"></div></div>
+        </section>
+
+        <!-- RULE ENGINE -->
+        <section class="view" id="view-engine">
+          <div class="page-heading"><div><div class="eyebrow">CONSTRUCTOR DE REGLAS</div><h1>Motor de reglas</h1><p>Describe la protección; el servidor genera la expresión de Cloudflare y estima su impacto con eventos reales.</p></div><span class="tag">SIN ESCRIBIR EXPRESIONES</span></div>
+          <div class="engine-layout">
+            <form id="engine-form" class="panel engine-form">
+              <div class="form-step"><span>01</span><div><b>¿Qué quieres proteger?</b><small>Selecciona una plantilla.</small></div></div>
+              <label>Tipo de protección<select id="engine-kind">
+                <option value="path">Proteger rutas de mi sitio</option>
+                <option value="rate">Limitar solicitudes a una ruta (rate limit)</option>
+                <option value="scanners">Bloquear rutas de escáneres (wp-admin, .env, .git…)</option>
+                <option value="countries">Bloquear o desafiar países</option>
+                <option value="asn">Bloquear o desafiar redes (ASN)</option>
+                <option value="ip">Bloquear IPs o rangos CIDR</option>
+                <option value="useragent">User-Agent que contiene…</option>
+                <option value="emptyua">Solicitudes sin User-Agent</option>
+                <option value="tor">Tráfico de la red Tor</option>
+              </select></label>
+              <div data-kinds="path" class="engine-fields"><label>Rutas (separadas por coma)<input id="engine-path" value="/admin" placeholder="/admin, /login"><small>Se aplica a cada ruta y sus subrutas.</small></label></div>
+              <div data-kinds="countries" class="engine-fields"><label>Países ISO-2<input id="engine-countries" placeholder="CN, RU, KP"><small>Separa con comas.</small></label></div>
+              <div data-kinds="asn" class="engine-fields"><label>ASN<input id="engine-asns" placeholder="AS218785, 14061"><small>Hasta 50 redes.</small></label></div>
+              <div data-kinds="ip" class="engine-fields"><label>IPs o CIDR<textarea id="engine-ips" rows="3" placeholder="203.0.113.10&#10;198.51.100.0/24"></textarea><small>Una por línea o separadas por coma. IPv4 e IPv6.</small></label></div>
+              <div data-kinds="useragent" class="engine-fields"><label>Fragmento de User-Agent<input id="engine-ua" placeholder="python-requests"></label></div>
+              <div data-kinds="rate" class="engine-fields">
+                <label>Ruta a limitar<input id="engine-rate-path" value="/login" placeholder="/login"></label>
+                <div class="form-grid"><label>Solicitudes<input type="number" id="engine-rate-count" min="1" max="100000" value="20"></label><label>Periodo (s)<input type="number" id="engine-rate-period" min="10" max="3600" value="60"></label><label>Bloqueo (s)<input type="number" id="engine-rate-timeout" min="10" max="86400" value="60"></label></div>
+              </div>
+              <div id="engine-action-fields" class="engine-fields">
+                <label>Respuesta<select id="engine-action"><option value="managed_challenge">Desafío administrado (recomendado)</option><option value="block">Bloquear</option><option value="js_challenge">Desafío JS</option><option value="challenge">Desafío interactivo</option><option value="log">Solo registrar</option></select></label>
+              </div>
+              <label>Nombre de la regla<input id="engine-description" maxlength="90" placeholder="Protección de acceso administrativo"></label>
+              <details class="engine-advanced advanced-filter-panel">
+                <summary><span>Condiciones adicionales (AND)</span><small>Acota el alcance</small></summary>
+                <div class="filter-grid">
+                  <label>Hostname exacto<input id="engine-host" placeholder="www.example.com"></label>
+                  <label>Método HTTP<select id="engine-method"><option value="">Cualquiera</option><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option><option>OPTIONS</option></select></label>
+                  <label>ASN de origen<input id="engine-asn" placeholder="13335"></label>
+                  <label>País adicional<input id="engine-country" maxlength="2" placeholder="US"></label>
+                  <label class="filter-check"><input type="checkbox" id="engine-exclude-bots" checked> Excluir bots verificados</label>
+                </div>
+              </details>
+              <div class="modal-note"><b>Modo seguro:</b> las reglas del motor se crean <b>desactivadas</b> para revisión.</div>
+              <button class="primary-btn full-btn" type="submit" id="engine-submit">Crear regla en Cloudflare</button>
+            </form>
+            <aside class="panel engine-preview">
+              <div class="panel-head"><div><h2>Vista previa de la regla</h2><p>Generada por el servidor</p></div><span class="tag" id="engine-preview-phase">WAF</span></div>
+              <strong id="engine-preview-title">—</strong>
+              <pre class="expr" id="engine-preview-expr">—</pre>
+              <div class="impact" id="engine-impact"></div>
+              <div class="preview-foot"><span>ESTADO DEL MOTOR</span><b id="engine-status"><i class="status-dot"></i> LISTO</b></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- WAF -->
+        <section class="view" id="view-waf">
+          <div class="page-heading"><div><div class="eyebrow">FIREWALL DE APLICACIONES WEB</div><h1>Reglas WAF</h1><p>Reglas personalizadas de la zona en orden de evaluación.</p></div><button class="primary-btn" data-view="engine">＋ Crear con el Motor de reglas</button></div>
+          <details class="advanced-filter-panel section-filters"><summary><span>Filtros de WAF</span><small>Descripción, expresión, acción o estado</small></summary><div class="filter-grid"><label>Texto<input id="waf-filter-text" placeholder="Descripción o expresión"></label><label>Acción<select id="waf-filter-action"><option value="">Todas</option><option value="block">Bloquear</option><option value="managed_challenge">Desafío administrado</option><option value="challenge">Desafío</option><option value="js_challenge">Desafío JS</option><option value="log">Registrar</option><option value="skip">Omitir</option></select></label><label>Estado<select id="waf-filter-status"><option value="">Todos</option><option value="enabled">Activas</option><option value="disabled">Desactivadas</option></select></label><label>ID de regla<input id="waf-filter-id" placeholder="ID de regla"></label><div class="filter-actions"><button class="mini-btn" id="waf-filter-reset" type="button">Limpiar</button></div></div></details>
+          <div class="panel table-panel"><div class="panel-head"><div><h2>Reglas personalizadas</h2><p>Fase de reglas personalizadas (http_request_firewall_custom)</p></div><button class="secondary-btn" id="refresh-waf">Actualizar</button></div><div id="waf-table" class="table-wrap"><div class="loading">Cargando reglas WAF…</div></div></div>
+        </section>
+
+        <!-- RATE LIMIT -->
+        <section class="view" id="view-ratelimit">
+          <div class="page-heading"><div><div class="eyebrow">LIMITACIÓN DE SOLICITUDES</div><h1>Límite de solicitudes</h1><p>Frecuencia de solicitudes por IP y data center.</p></div><button class="primary-btn" data-view="engine">＋ Crear con el Motor de reglas</button></div>
+          <details class="advanced-filter-panel section-filters"><summary><span>Filtros de límite de solicitudes</span><small>Descripción, límite y estado</small></summary><div class="filter-grid"><label>Texto<input id="rate-filter-text" placeholder="Descripción o expresión"></label><label>Estado<select id="rate-filter-status"><option value="">Todos</option><option value="enabled">Activas</option><option value="disabled">Desactivadas</option></select></label><label>Mín. solicitudes<input id="rate-filter-min" type="number" min="0"></label><label>Máx. solicitudes<input id="rate-filter-max" type="number" min="0"></label><label>Periodo (s)<input id="rate-filter-period" type="number" min="0"></label><label>ID<input id="rate-filter-id" placeholder="ID de regla"></label><div class="filter-actions"><button class="mini-btn" id="rate-filter-reset" type="button">Limpiar</button></div></div></details>
+          <div class="panel table-panel"><div class="panel-head"><div><h2>Reglas de límite de solicitudes</h2><p>Las nuevas reglas se crean desactivadas.</p></div><button class="secondary-btn" id="refresh-rate">Actualizar</button></div><div id="rate-table" class="table-wrap"><div class="loading">Cargando reglas…</div></div></div>
+        </section>
+
+        <!-- THREAT INTEL -->
+        <section class="view" id="view-intel">
+          <div class="page-heading"><div><div class="eyebrow">INTELIGENCIA DE FUENTES ABIERTAS</div><h1>Inteligencia de amenazas</h1><p>Investiga cualquier IP y revisa el estado de las fuentes de inteligencia.</p></div></div>
+          <form class="panel intel-search" id="intel-search-form">
+            <label>Investigar IP<input id="intel-search-ip" placeholder="IPv4 o IPv6, p. ej. 45.138.12.89" autocomplete="off"></label>
+            <button class="primary-btn" type="submit">Abrir perfil completo</button>
+          </form>
+          <div class="two-col">
+            <article class="panel"><div class="panel-head"><div><h2>Fuentes de inteligencia</h2><p>Listas descargadas y cruzadas localmente</p></div><button class="mini-btn" id="refresh-feeds">Actualizar listas</button></div><div id="feeds-status"><div class="loading">Cargando…</div></div></article>
+            <article class="panel"><div class="panel-head"><div><h2>Cloudflare Radar · capa 7</h2><p>Productos que mitigan ataques en Internet (7 d)</p></div></div><div id="intel-radar"><div class="loading">Cargando…</div></div></article>
+          </div>
+        </section>
+
+        <!-- AUDIT -->
+        <section class="view" id="view-audit">
+          <div class="page-heading"><div><div class="eyebrow">RASTRO DE AUDITORÍA</div><h1>Registro de auditoría</h1><p>Operaciones de este panel y registro de auditoría oficial de la cuenta de Cloudflare.</p></div>
+            <div class="heading-actions"><div class="segmented" id="audit-source"><button data-source="local" class="active">Secure Wall</button><button data-source="cloudflare">Cloudflare (cuenta)</button></div><button class="secondary-btn" id="refresh-audit">Actualizar</button></div></div>
+          <details class="advanced-filter-panel section-filters"><summary><span>Filtros de auditoría</span><small>Acción, objetivo, detalle y fecha</small></summary><div class="filter-grid"><label>Buscar<input id="audit-filter-text" placeholder="Acción, IP, actor…"></label><label>Acción<input id="audit-filter-action" placeholder="bloquear IP, actualizar…"></label><label>Desde<input type="date" id="audit-filter-from"></label><label>Hasta<input type="date" id="audit-filter-to"></label><div class="filter-actions"><button class="mini-btn" id="audit-filter-reset" type="button">Limpiar</button></div></div></details>
+          <div class="panel table-panel"><div class="panel-head"><div><h2 id="audit-title">Historial de Secure Wall</h2><p id="audit-sub">data/audit.log</p></div></div><div id="audit-table" class="table-wrap"><div class="loading">Cargando historial…</div></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="ip-details-modal" class="ip-details-modal" aria-labelledby="ip-modal-title">
+    <div class="ip-modal-head">
+      <div><div class="eyebrow">INTELIGENCIA DE RED / PERFIL DE IP</div><h2 id="ip-modal-title">Detalles de IP</h2><p id="ip-modal-subtitle">Consultando…</p></div>
+      <button class="icon-close" id="ip-modal-close" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <div id="ip-modal-body" class="ip-modal-body"><div class="loading">Cargando…</div></div>
+    <div class="ip-modal-foot">
+      <span>Geolocalización IP aproximada; no identifica una dirección física ni a una persona.</span>
+      <div class="actions"><button class="secondary-btn" id="ip-modal-copy" type="button">Copiar IP</button><button class="secondary-btn" id="ip-modal-close-secondary" type="button">Cerrar</button><button class="mini-btn danger" id="ip-modal-block" type="button">Bloquear IP</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="cmd-palette" class="cmd-palette" aria-label="Paleta de comandos">
+    <input id="cmd-input" placeholder="Ir a vista, buscar IP (p. ej. 1.2.3.4), 'under attack'…" autocomplete="off">
+    <ul id="cmd-results"></ul>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
