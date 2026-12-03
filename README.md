@@ -2,7 +2,7 @@
 
 # 🛡️ Cloudflare · Secure Wall
 
-**Panel local de seguridad avanzado para administrar y monitorear un dominio de Cloudflare.**
+**Advanced local security dashboard to manage and monitor a Cloudflare domain.**
 
 ![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-339933?logo=node.js&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
@@ -14,173 +14,173 @@
 
 ---
 
-## 📖 Descripción
+## 📖 Description
 
-**Secure Wall** es un panel web que corre en tu propia máquina y se conecta a la API de Cloudflare para darte, en un solo lugar, la vista completa de la seguridad de tu dominio: tráfico, amenazas, eventos del firewall, reglas WAF, límites de solicitudes, postura de seguridad e inteligencia de IPs. Todo protegido con usuario y contraseña.
+**Secure Wall** is a web dashboard that runs on your own machine and connects to the Cloudflare API to give you, in one place, a complete view of your domain's security: traffic, threats, firewall events, WAF rules, rate limits, security posture and IP intelligence. Everything is protected with a username and password.
 
-## ✨ Características
+## ✨ Features
 
-| Módulo | Qué hace |
+| Module | What it does |
 |---|---|
-| 📊 **Resumen de seguridad** | Tráfico vs. mitigación de 30 días, eventos en vivo, inteligencia de la zona y contexto global de Cloudflare Radar. |
-| 📈 **Análisis de tráfico** | Solicitudes por acción de seguridad e histórico diario. |
-| 🎯 **Búsqueda de amenazas** | IPs priorizadas por un motor de riesgo propio. |
-| 🚨 **Eventos de seguridad** | Actividad del firewall en tiempo real (SSE), archivo de eventos y exportación. |
-| 🚫 **Bloqueo de IPs** | Bloquear / desbloquear IPs directamente desde el panel. |
-| 🔍 **Inteligencia de IP** | Geolocalización, reputación (AbuseIPDB, ipinfo, ipwho) y puntaje de riesgo por IP. |
-| 🧭 **Postura de seguridad** | Evaluación de controles, modo de defensa, DNSSEC y bots; ajustes editables. |
-| ⚙️ **Motor de reglas** | Construye reglas con vista previa antes de publicarlas. |
-| 🧱 **Reglas WAF y Rate Limiting** | CRUD de reglas personalizadas y de límite de solicitudes. |
-| 🌐 **Inteligencia de amenazas** | Fuentes externas de threat feeds + Cloudflare Radar capa 7. |
-| 🗺️ **Globo interactivo** | Visualización geográfica del origen del tráfico y ataques. |
-| 📝 **Registro de auditoría** | Historial de acciones de Secure Wall y del audit log de Cloudflare. |
+| 📊 **Security overview** | 30-day traffic vs. mitigation, live events, zone intelligence and global Cloudflare Radar context. |
+| 📈 **Traffic analytics** | Requests by security action and daily history. |
+| 🎯 **Threat hunting** | IPs prioritized by a custom risk engine. |
+| 🚨 **Security events** | Real-time firewall activity (SSE), event archive and export. |
+| 🚫 **IP blocking** | Block / unblock IPs directly from the dashboard. |
+| 🔍 **IP intelligence** | Geolocation, reputation (AbuseIPDB, ipinfo, ipwho) and a risk score per IP. |
+| 🧭 **Security posture** | Assessment of controls, defense mode, DNSSEC and bots; editable settings. |
+| ⚙️ **Rules engine** | Build rules with a preview before publishing them. |
+| 🧱 **WAF & Rate Limiting rules** | CRUD for custom rules and rate limiting rules. |
+| 🌐 **Threat intelligence** | External threat feeds + Cloudflare Radar layer 7. |
+| 🗺️ **Interactive globe** | Geographic visualization of traffic and attack origins. |
+| 📝 **Audit log** | History of Secure Wall actions and the Cloudflare audit log. |
 
-## 📸 Capturas de pantalla
+## 📸 Screenshots
 
-### 📊 Resumen de seguridad
-![Resumen de seguridad](docs/screenshots/01-resumen.png)
+### 📊 Security overview
+![Security overview](docs/screenshots/01-resumen.png)
 
-### 📈 Análisis de tráfico
-![Análisis de tráfico](docs/screenshots/02-analisis-trafico.png)
+### 📈 Traffic analytics
+![Traffic analytics](docs/screenshots/02-analisis-trafico.png)
 
-### 🎯 Búsqueda de amenazas
-![Búsqueda de amenazas](docs/screenshots/03-busqueda-amenazas.png)
+### 🎯 Threat hunting
+![Threat hunting](docs/screenshots/03-busqueda-amenazas.png)
 
-### 🚨 Eventos de seguridad
-![Eventos de seguridad](docs/screenshots/04-eventos.png)
+### 🚨 Security events
+![Security events](docs/screenshots/04-eventos.png)
 
-### 🧭 Postura de seguridad
-![Postura de seguridad](docs/screenshots/05-postura.png)
+### 🧭 Security posture
+![Security posture](docs/screenshots/05-postura.png)
 
-### ⚙️ Motor de reglas
-![Motor de reglas](docs/screenshots/06-motor-reglas.png)
+### ⚙️ Rules engine
+![Rules engine](docs/screenshots/06-motor-reglas.png)
 
-### 🧱 Reglas WAF
-![Reglas WAF](docs/screenshots/07-reglas-waf.png)
+### 🧱 WAF rules
+![WAF rules](docs/screenshots/07-reglas-waf.png)
 
-### 🌐 Inteligencia de amenazas
-![Inteligencia de amenazas](docs/screenshots/08-inteligencia.png)
+### 🌐 Threat intelligence
+![Threat intelligence](docs/screenshots/08-inteligencia.png)
 
-## 🔐 Seguridad del panel
+## 🔐 Dashboard security
 
-- **Inicio de sesión obligatorio:** al abrir el panel por primera vez el navegador pide **usuario y contraseña** (definidos en `.env`).
-- **Anti fuerza bruta:** 3 intentos fallidos bloquean la IP durante **20 minutos**.
-- Sesiones firmadas con HMAC (12 h) que se invalidan al reiniciar el servidor.
-- Cabeceras seguras con **Helmet** (CSP estricta) y **rate limiting** en `/api`.
-- Soporte opcional de **HTTPS** con tu propio certificado.
+- **Mandatory login:** the first time you open the dashboard, the browser asks for a **username and password** (defined in `.env`).
+- **Brute-force protection:** 3 failed attempts block the IP for **20 minutes**.
+- HMAC-signed sessions (12 h) that are invalidated when the server restarts.
+- Secure headers with **Helmet** (strict CSP) and **rate limiting** on `/api`.
+- Optional **HTTPS** support with your own certificate.
 
-## 🧰 Tecnologías
+## 🧰 Tech stack
 
 - **Backend:** Node.js 20+, Express 5, dotenv, helmet, express-rate-limit
-- **Frontend:** HTML, CSS y JavaScript puro (gráficas y globo propios)
+- **Frontend:** Plain HTML, CSS and JavaScript (custom charts and globe)
 - **APIs:** Cloudflare (GraphQL Analytics, Rulesets, Radar, Audit Logs), AbuseIPDB, ipinfo, ipwho
 
-## 📁 Estructura del proyecto
+## 📁 Project structure
 
 ```
 Cloudflare/
-├── docs/screenshots/    # Capturas usadas en este README
-├── data/                 # Archivo de eventos, referencia geográfica y threat feeds
+├── docs/screenshots/    # Screenshots used in this README
+├── data/                 # Event archive, geographic reference data and threat feeds
 ├── public/               # Frontend (index.html, app.js, styles.css, js/charts.js, js/globe.js)
-├── scripts/launch.js     # Lanzador multiplataforma
+├── scripts/launch.js     # Cross-platform launcher
 ├── src/
-│   ├── config.js         # Carga y validación del .env
-│   ├── server.js         # Servidor Express + autenticación
-│   ├── routes/api.js     # Endpoints REST
+│   ├── config.js         # Loads and validates .env
+│   ├── server.js         # Express server + authentication
+│   ├── routes/api.js     # REST endpoints
 │   └── services/         # cloudflare, riskEngine, ipIntel, posture, threatFeeds, liveBus, audit…
-├── .env.example        # Plantilla de configuración
+├── .env.example        # Configuration template
 └── package.json
 ```
 
-## 🚀 Instalación
+## 🚀 Installation
 
 ```bash
-# 1. Clonar el repositorio
+# 1. Clone the repository
 git clone https://github.com/MGNG13/Cloudflare-Secure-Wall.git
 cd Cloudflare-Secure-Wall
 
-# 2. Instalar dependencias
+# 2. Install dependencies
 npm install
 
-# 3. Crear tu archivo de configuración y editarlo
+# 3. Create your configuration file and edit it
 cp .env.example .env
 ```
 
-## ⚙️ Configuración (`.env`)
+## ⚙️ Configuration (`.env`)
 
 ```env
 # Cloudflare
-CLOUDFLARE_API_TOKEN=tu_token_de_cloudflare
-CLOUDFLARE_DOMAIN=tudominio.com
+CLOUDFLARE_API_TOKEN=your_cloudflare_token
+CLOUDFLARE_DOMAIN=yourdomain.com
 
-# Acceso al panel (contraseña mínimo 14 caracteres)
+# Dashboard access (password at least 14 characters)
 DASHBOARD_USER=admin
-DASHBOARD_PASSWORD=una_contraseña_muy_segura
+DASHBOARD_PASSWORD=a_very_strong_password
 
-# Servidor
+# Server
 HOST=127.0.0.1
 PORT=4780
 
-# Inteligencia de IP (opcional)
+# IP intelligence (optional)
 ABUSEIPDB_API_KEY=
 IPINFO_TOKEN=
 IPWHO_API_KEY=
 IP_PUBLIC_LOOKUP_ENABLED=true
 
-# HTTPS (opcional)
+# HTTPS (optional)
 #SSL_CERT=certs/cert.pem
 #SSL_KEY=certs/key.pem
 #SSL_CA=
 #SSL_PASSPHRASE=
 ```
 
-> ⚠️ Nunca subas tu archivo `.env` al repositorio.
+> ⚠️ Never commit your `.env` file to the repository.
 
-## ▶️ Uso
+## ▶️ Usage
 
 ```bash
-npm start                         # usa el PORT del .env
-npm run dev                       # modo desarrollo con recarga automática
-node scripts/launch.js 4780       # lanza en un puerto específico (instala dependencias si faltan)
-npm run check                     # verifica la sintaxis de todos los archivos
+npm start                         # uses the PORT from .env
+npm run dev                       # development mode with auto-reload
+node scripts/launch.js 4780       # launches on a specific port (installs missing dependencies)
+npm run check                     # checks the syntax of every file
 ```
 
-Abre en tu navegador:
+Open in your browser:
 
 ```
 http://localhost:4780
 ```
 
-🔑 En el primer inicio se te pedirá **usuario y contraseña** — usa los valores de `DASHBOARD_USER` y `DASHBOARD_PASSWORD`.
+🔑 On first launch you'll be asked for a **username and password** — use the values of `DASHBOARD_USER` and `DASHBOARD_PASSWORD`.
 
-## 🔌 API principal
+## 🔌 Main API
 
-Todos los endpoints viven bajo `/api` y requieren autenticación.
+All endpoints live under `/api` and require authentication.
 
-| Método | Endpoint | Descripción |
+| Method | Endpoint | Description |
 |---|---|---|
-| GET | `/health` | Estado del servicio |
-| GET | `/overview` | Resumen de la zona |
-| GET/POST/PATCH/DELETE | `/:phase/rules` | Reglas WAF y de límite de solicitudes |
-| POST | `/engine/preview` · `/engine/rules` | Vista previa y publicación de reglas |
-| GET · POST | `/ip-blocks` · `/ip-blocks/block` · `/ip-blocks/unblock` | Gestión de IPs bloqueadas |
-| GET | `/events` · `/events/export` | Eventos de seguridad y exportación |
-| GET | `/ip-intel/:ip` · `/ip-intel/:ip/risk` | Inteligencia y riesgo de una IP |
-| GET | `/analytics/traffic` · `/daily` · `/threats` | Analítica de tráfico |
-| GET · PATCH | `/posture` · `/posture/settings/:id` | Postura de seguridad |
-| GET · POST | `/threat-feeds` · `/threat-feeds/refresh` | Fuentes de amenazas |
-| GET | `/radar/context` | Contexto de Cloudflare Radar |
-| GET | `/stream` | Eventos en vivo (Server-Sent Events) |
-| GET | `/audit` · `/cf-audit` | Auditoría |
+| GET | `/health` | Service status |
+| GET | `/overview` | Zone overview |
+| GET/POST/PATCH/DELETE | `/:phase/rules` | WAF and rate limiting rules |
+| POST | `/engine/preview` · `/engine/rules` | Rule preview and publishing |
+| GET · POST | `/ip-blocks` · `/ip-blocks/block` · `/ip-blocks/unblock` | Blocked IP management |
+| GET | `/events` · `/events/export` | Security events and export |
+| GET | `/ip-intel/:ip` · `/ip-intel/:ip/risk` | Intelligence and risk for an IP |
+| GET | `/analytics/traffic` · `/daily` · `/threats` | Traffic analytics |
+| GET · PATCH | `/posture` · `/posture/settings/:id` | Security posture |
+| GET · POST | `/threat-feeds` · `/threat-feeds/refresh` | Threat feeds |
+| GET | `/radar/context` | Cloudflare Radar context |
+| GET | `/stream` | Live events (Server-Sent Events) |
+| GET | `/audit` · `/cf-audit` | Auditing |
 
-## 🔑 Permisos del API Token de Cloudflare
+## 🔑 Cloudflare API Token permissions
 
-Crea el token en **Cloudflare → My Profile → API Tokens** con acceso a la zona de tu dominio, incluyendo lectura de Analytics/Logs y edición de Firewall/WAF y Zone Settings (según las funciones que quieras usar).
+Create the token in **Cloudflare → My Profile → API Tokens** with access to your domain's zone, including read access to Analytics/Logs and edit access to Firewall/WAF and Zone Settings (depending on the features you want to use).
 
-## 👤 Autor
+## 👤 Author
 
 **Magnus Olaf Nørgaard Barrera** — [@MGNG13](https://github.com/MGNG13)
 
 ---
 
-<div align="center">Hecho con ☕ y 🛡️ para mantener tu dominio seguro.</div>
+<div align="center">Made with ☕ and 🛡️ to keep your domain safe.</div>
